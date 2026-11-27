@@ -199,6 +199,85 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+/* === Мобильная адаптация: точечные правки === */
+
+/* 1. dvh для мобильных браузеров с динамической адресной строкой */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 2. Сепаратор выравниваем по центру цифр, а не магическим padding */
+.time-separator {
+  align-self: center;
+  padding-top: 0;
+  /* Компенсация: цифры крупнее, сепаратор визуально ниже центра.
+     Поднимаем на половину разницы размеров. */
+  transform: translateY(-0.08em);
+}
+
+/* 3. Центрирование внутри .time-value — чтобы однозначные дни не липли влево */
+.time-value {
+  text-align: center;
+}
+
+/* 4. Прогресс-заголовок не переносится некрасиво */
+.progress-heading {
+  flex-wrap: wrap;
+}
+.progress-heading > span {
+  white-space: nowrap;
+}
+
+/* 5. Очень узкие экраны: 320–360 px */
+@media (max-width: 360px) {
+  body {
+    padding: 8px;
+  }
+
+  .summer-card {
+    padding: 24px 10px 28px;
+    border-radius: 14px;
+  }
+
+  .timer {
+    gap: 2px;
+  }
+
+  .time-value {
+    font-size: clamp(1.3rem, 7vw, 1.7rem);
+    letter-spacing: -0.04em; /* было -0.075em — на мелком шрифте цифры слипались */
+  }
+
+  .time-separator {
+    font-size: 1rem;
+  }
+
+  .time-label {
+    font-size: 0.52rem;
+  }
+}
+
+/* 6. Ландшафт на телефоне: таймер не должен раздуваться по высоте */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding-block: 12px;
+  }
+
+  .summer-card {
+    padding-block: 20px;
+  }
+
+  .timer {
+    margin-top: 18px;
+  }
+
+  .sun {
+    margin-top: 14px;
+  }
+}
+    
   </style>
 </head>
 <body>
